@@ -1,0 +1,22 @@
+.food-list {
+  padding: 100px 0;
+}
+
+.food-list .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px 10px;
+}
+
+@media (max-width: 850px) {
+  .food-list .container {
+    justify-content: space-evenly;
+  }
+}
+
+@media (max-width: 650px) {
+  .food-list {
+    padding: 60px 0;
+  }
+}
