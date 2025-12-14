@@ -1,59 +1,142 @@
+/* ========== КАРТОЧКИ ТОВАРОВ ========== */
 .product {
   padding: 150px 0;
 }
 
 .product .container {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 30px;
 }
 
 .product__card {
   box-sizing: border-box;
-  width: 555px;
+  width: calc(50% - 15px);
   min-height: 300px;
-  padding: 60px 30px 60px 290px;
+  padding: 70px 40px 70px 300px;
   background-color: #4b3a3a;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+  border-radius: 10px;
+  transition: all 0.3s ease;
 }
 
 .product__card:nth-child(even) {
-  padding-left: 30px;
-  padding-right: 290px;
+  padding-left: 40px;
+  padding-right: 300px;
+}
+
+.product__card:nth-child(odd) {
+  padding-left: 300px;
+  padding-right: 40px;
 }
 
 .product__title {
   margin-bottom: 20px;
   font-size: 30px;
+  color: white;
 }
 
 .product__desc {
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   opacity: 0.7;
+  line-height: 1.6;
 }
 
 .product__price {
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: #F6762C;  
-}
-
-.product__price + .product__price {
-  margin-left: 5px;
+  color: #F6762C;
+  font-size: 20px;
+  display: block;
+  margin-bottom: 5px;
 }
 
 .product__price--old {
+  font-size: 16px;
   text-decoration-line: line-through;
   opacity: 0.5;
+  display: block;
+  margin-bottom: 25px;
 }
 
-.product .btn {
+/* КНОПКИ В КАРТОЧКАХ - ПО ЦЕНТРУ */
+.product .btn.centered {
+  display: block;
+  margin: 0 auto;
+  width: 165px;
+  height: 50px;
+  font-weight: 500;
+  font-size: 16px;
+  text-transform: uppercase;
+  background: #F6762C;
+  border-radius: 5px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.product .btn.centered:hover {
+  background: #e56a22;
+}
+
+/* Контролы количества - ПО ЦЕНТРУ */
+.product-cart-controls.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-top: 10px;
 }
 
+.quantity-control.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.quantity-control.centered button {
+  width: 40px;
+  height: 40px;
+  background: #F6762C;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.quantity-control.centered button:hover {
+  background: #e56a22;
+}
+
+.quantity-control.centered span {
+  font-weight: bold;
+  font-size: 18px;
+  min-width: 80px;
+  text-align: center;
+  color: white;
+}
+
+.btn-remove.centered {
+  width: 165px;
+  height: 50px;
+  background: #ff4757 !important;
+  margin-top: 5px;
+}
+
+.btn-remove.centered:hover {
+  background: #ff3742 !important;
+}
+
+/* Фоновые изображения */
 .card-queen {
   background-image: url("/images/product-1.jpg");
 }
@@ -70,48 +153,210 @@
   background-image: url("/images/product-4.jpg");
 }
 
-@media (max-width: 650px) {
-  .product {
-    padding: 60px 0 100px;
+/* ========== КОРЗИНА ========== */
+.cart-panel {
+  background: #312F30;
+  padding: 30px 0;
+  margin: 50px 0;
+  border-radius: 10px;
+}
+
+.cart-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.cart-info h3 {
+  color: #F6762C;
+  font-size: 24px;
+  margin: 0;
+}
+
+.cart-stats p {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.highlight {
+  color: #F6762C;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.create-order-btn {
+  width: 140px;
+  height: 45px;
+  font-size: 14px;
+  text-transform: uppercase;
+  background: #F6762C;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.create-order-btn:hover {
+  background: #e56a22;
+}
+
+.create-order-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ========== МОИ ЗАКАЗЫ ========== */
+.orders-history {
+  padding: 50px 0;
+  background: #1C1C1C;
+  border-radius: 10px;
+}
+
+.orders-title {
+  text-align: center;
+  color: #F6762C;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.no-orders {
+  text-align: center;
+  font-size: 16px;
+  opacity: 0.7;
+  padding: 20px;
+}
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.order-card {
+  background: #312F30;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #444;
+}
+
+.order-items {
+  margin-bottom: 15px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.item-quantity {
+  color: #F6762C;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.order-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #444;
+}
+
+.order-total {
+  font-size: 14px;
+  opacity: 0.8;
+  text-align: center;
+}
+
+.order-total span {
+  color: #F6762C;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Кнопка удалить - НИЖЕ и меньше */
+.btn-delete-order {
+  background: #ff4757;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  display: block;
+  margin: 0 auto;
+  width: 80px;
+}
+
+.btn-delete-order:hover {
+  opacity: 0.8;
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 1100px) {
+  .product__card {
+    padding: 60px 30px 60px 250px;
+  }
+  
+  .product__card:nth-child(odd) {
+    padding-left: 250px;
+    padding-right: 30px;
+  }
+  
+  .product__card:nth-child(even) {
+    padding-left: 30px;
+    padding-right: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .product__card {
+    width: 100% !important;
+    padding: 50px 30px !important;
+    text-align: center;
+  }
+  
+  .product__card:nth-child(odd),
+  .product__card:nth-child(even) {
+    padding: 50px 30px !important;
+  }
+  
+  .orders-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 500px) {
-  .product__card {
-    width: 100%;
-    padding-left: 50%;
+  .product {
+    padding: 80px 0;
   }
-
-  .product__card:nth-child(even) {
-    padding-right: 50%;
-  }
-
-  .product__desc {
-    opacity: 1;
-  }
-
-  .product__card {
-    position: relative;
-    text-align: center;
-  }
-
-  .product .btn {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .product__card > * {
-    position: relative;
-    z-index: 10;
-  }
-
-  .product__card::before {
-    content: "";
-    background-color: rgba(0, 0, 0, 0.5);
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    left: 0;
-    top: 0;
+  
+  .btn-delete-order {
+    width: 70px;
+    font-size: 10px;
+    padding: 5px 10px;
   }
 }
